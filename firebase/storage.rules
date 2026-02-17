@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    match /posts/{postId}/{fileName} {
+      allow read: if true; // Everyone can see post images
+      allow write: if request.auth != null; // Any logged-in user can post
+    }
+
+    match /avatars/{userId}/{fileName} {
+      // Allow everyone to view any user's avatar
+      allow read: if true; 
+      
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 3. Fallback/Global Rule (Optional - choose one)
+    // To keep it secure, deny anything that doesn't match the paths above:
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
