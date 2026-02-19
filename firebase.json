@@ -1,4 +1,19 @@
 {
+  "functions": [
+    {
+      "source": "firebase/functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": ["npm --prefix \"firebase/functions\" run build"]
+    }
+  ],
   "hosting": {
     "public": "frontend/dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
@@ -8,5 +23,27 @@
         "destination": "/index.html"
       }
     ]
+  },
+  "storage": {
+    "rules": "firebase/storage.rules"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8081
+    },
+    "ui": {
+      "enabled": true,
+      "port": 3020
+    },
+    "singleProjectMode": true,
+    "storage": {
+      "port": 9199
+    }
   }
 }

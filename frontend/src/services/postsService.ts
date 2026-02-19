@@ -31,7 +31,6 @@ export const uploadPostImage = async (postId: string, file: File) => {
   console.log("Uploaded! Cloud function will now update Firestore.");
 };
 
-//edit post
 export const editPost = async ({
   id,
   title,

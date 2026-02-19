@@ -17,7 +17,6 @@ function EditPostPage() {
   const [photo, setPhoto] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
-  // Populate form fields when post loads
   useEffect(() => {
     if (post) {
       setTitle(post.title);
@@ -73,7 +72,7 @@ function EditPostPage() {
     setPhoto(null);
     setImagePreview(null);
     const fileInput = document.getElementById(
-      "photo-input"
+      "photo-input",
     ) as HTMLInputElement | null;
     if (fileInput) fileInput.value = "";
   };
@@ -85,7 +84,7 @@ function EditPostPage() {
       setImagePreview(post.imageUrl || null);
       setPhoto(null);
       const fileInput = document.getElementById(
-        "photo-input"
+        "photo-input",
       ) as HTMLInputElement | null;
       if (fileInput) fileInput.value = "";
     }
@@ -114,8 +113,7 @@ function EditPostPage() {
     });
   };
 
-  const isFormDirty =
-    title !== post?.title || content !== post?.text || photo;
+  const isFormDirty = title !== post?.title || content !== post?.text || photo;
 
   return (
     <div className="mx-auto p-6 min-h-screen max-w-2xl">
@@ -145,7 +143,9 @@ function EditPostPage() {
             <span className="text-sm font-medium text-base-content/70">
               Title <span className="text-error">*</span>
             </span>
-            <span className="text-xs text-base-content/50">{title.length}/100</span>
+            <span className="text-xs text-base-content/50">
+              {title.length}/100
+            </span>
           </label>
           <input
             type="text"
