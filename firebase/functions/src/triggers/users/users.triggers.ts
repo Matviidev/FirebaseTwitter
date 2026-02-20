@@ -7,6 +7,6 @@ export const onUserUpdateSyncData = onDocumentUpdated(
   handleUserUpdateSyncData,
 );
 
-export const onUserCreate = region(process.env.STORAGE_REGION || 'europe-central2')
+export const initUser = region(process.env.STORAGE_REGION || 'europe-central2')
   .auth.user()
   .onCreate(handleUserCreate);

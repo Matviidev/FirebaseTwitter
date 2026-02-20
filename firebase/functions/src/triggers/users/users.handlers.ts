@@ -2,7 +2,10 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { User } from '../../modules/users/data/users.entity';
 import { FirestoreEvent } from 'firebase-functions/v2/firestore';
 import { UserRecord } from 'firebase-functions/v1/auth';
-import { syncUserChangesToCollections, buildInitialUserData } from './users.helpers';
+import {
+  syncUserChangesToCollections,
+  buildInitialUserData,
+} from './users.helpers';
 
 export async function handleUserUpdateSyncData(
   event: FirestoreEvent<any | undefined, { userId: string }>,

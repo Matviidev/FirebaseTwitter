@@ -12,7 +12,10 @@ export {
   onPostUpdated,
   onPostDeleted,
 } from './triggers/posts/posts.triggers';
-export { onUserCreate, onUserUpdateSyncData } from './triggers/users/users.triggers';
+export {
+  initUser,
+  onUserUpdateSyncData,
+} from './triggers/users/users.triggers';
 export { onImageUploadProcessed } from './triggers/storage/storage.triggers';
 
 export const api = onRequest(async (request, response) => {
